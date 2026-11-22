@@ -56,6 +56,7 @@ def interval_text(low: object, high: object) -> str:
 def build_benchmark_table(
     source: pd.DataFrame,
     calibration: pd.DataFrame,
+    expanded: pd.DataFrame,
 ) -> list[list[str]]:
     task_order = [
         "External genetic support, both cohorts",
@@ -83,6 +84,28 @@ def build_benchmark_table(
                     value_text(calibration_row["expected_calibration_error"]),
                 ]
             )
+    expanded_model_order = [
+        "PIP-only",
+        "PIP+L2G",
+        "PIP+Atlas",
+        "PIP+L2G+Atlas",
+        "PIP+Live",
+        "PIP+context",
+    ]
+    expanded_index = expanded.set_index("model")
+    for model in expanded_model_order:
+        metric = expanded_index.loc[model]
+        rows.append(
+            [
+                "Active-disease macrophage-state support",
+                model,
+                f'{int(metric["positives"])}/{int(metric["n"] - metric["positives"])}',
+                value_text(metric["mean_auroc"]),
+                value_text(metric["mean_auprc"]),
+                "Not estimated",
+                "Not estimated",
+            ]
+        )
     return rows
 
 
@@ -477,8 +500,8 @@ def add_title_page(document: Document) -> None:
     subtitle.alignment = WD_ALIGN_PARAGRAPH.CENTER
     subtitle.paragraph_format.space_after = Pt(24)
     run = subtitle.add_run(
-        "An evidence ladder for non-coding inflammatory bowel disease variants "
-        "prioritizes intestinal macrophage regulatory mechanisms"
+        "A computational translational evidence ladder for non-coding inflammatory "
+        "bowel disease variants prioritizes intestinal macrophage regulatory mechanisms"
     )
     run.bold = True
     run.font.name = "Times New Roman"
@@ -488,16 +511,17 @@ def add_title_page(document: Document) -> None:
     note.paragraph_format.left_indent = Inches(1.25)
     note.paragraph_format.right_indent = Inches(1.25)
     run = note.add_run(
-        "Supplementary Tables S1-S4 contain the priority benchmark, eQTL, "
-        "PRKCB mechanism and translational summaries. The complete "
-        "source workbook accompanies this document."
+        "Supplementary Tables S1-S4 contain benchmark and calibration results, "
+        "exact-variant eQTL and colocalization, PRKCB pQTL/mechanism evidence, "
+        "and translational research-priority annotations. The complete source "
+        "workbook accompanies this document."
     )
     run.font.name = "Times New Roman"
     run.font.size = Pt(10)
     version = document.add_paragraph()
     version.alignment = WD_ALIGN_PARAGRAPH.CENTER
     version.paragraph_format.space_before = Pt(20)
-    run = version.add_run("Version: 14 November 2026")
+    run = version.add_run("Version: 23 November 2026")
     run.font.name = "Times New Roman"
     run.font.size = Pt(9)
 
@@ -535,6 +559,14 @@ def main() -> None:
     workbook = load_workbook(WORKBOOK, read_only=True)
     metrics = pd.read_excel(WORKBOOK, sheet_name="Benchmark_metrics")
     calibration = pd.read_excel(WORKBOOK, sheet_name="Benchmark_calibration")
+    expanded = pd.read_excel(
+        WORKBOOK,
+        sheet_name="Expanded_macrophage_metrics",
+    )
+    expanded_delta = pd.read_excel(
+        WORKBOOK,
+        sheet_name="Expanded_macrophage_delta",
+    ).iloc[0]
     triangulation = pd.read_excel(WORKBOOK, sheet_name="Top10_eQTL_triangulation")
     coloc = pd.read_excel(WORKBOOK, sheet_name="Top10_coloc")
     coloc_sensitivity = pd.read_excel(
@@ -560,19 +592,29 @@ def main() -> None:
                 "Benchmark task",
                 "Model",
                 "Positive/negative",
-                "AUROC (95% CI)",
-                "AUPRC (95% CI)",
+                "AUROC (95% CI or mean)",
+                "AUPRC (95% CI or mean)",
                 "Brier score",
                 "ECE",
             ],
-            "rows": build_benchmark_table(metrics, calibration),
+            "rows": build_benchmark_table(metrics, calibration, expanded),
             "note": (
                 "Source worksheets: Benchmark_metrics, Benchmark_calibration, "
-                "Benchmark_incremental_metrics, Benchmark_incremental_deltas, "
-                "Sun2018_pQTL_cis, Sun2018_pQTL_MR, Sun2018_pQTL_coloc, "
                 "Expanded_macrophage_metrics and Expanded_macrophage_delta. "
-                "Intervals use locus-block bootstrap replicates. AUROC, AUPRC, "
-                "Brier score and ECE are shown for the two principal benchmark tasks."
+                "The first ten rows report the original 384-pair benchmark "
+                "with locus-block bootstrap intervals and grouped calibration. "
+                "The final six rows report 20 repeated stratified group "
+                "five-fold evaluations of the 901-pair active-disease "
+                "macrophage-state benchmark. For that benchmark, PIP+context "
+                f"minus PIP-only Delta AUROC was "
+                f"{value_text(expanded_delta['delta_auroc'])} "
+                f"(95% CI {interval_text(
+                    expanded_delta['delta_auroc_ci_low'],
+                    expanded_delta['delta_auroc_ci_high'],
+                )}; "
+                f"{int(expanded_delta['bootstrap_replicates'])} locus-block "
+                "bootstrap replicates). Calibration was not estimated for "
+                "the expanded rows."
             ),
             "font_size": 7.4,
         },
@@ -627,7 +669,7 @@ def main() -> None:
                 "PRKCB_signature_reversal and PRKCB_virtual_bootstrap1000. "
                 "Sun2018_pQTL_MR and Sun2018_pQTL_coloc provide the protein layer. "
                 "SMR and HEIDI analyses are summary-statistic implementations. "
-                "Virtual knockdown is not experimental evidence."
+                "Virtual knockdown provides a computational prediction."
             ),
             "font_size": 7.2,
         },
@@ -649,8 +691,8 @@ def main() -> None:
             "note": (
                 "Source worksheets: Clinical_translation, PRKCB_IBD_trial_search "
                 "and PRKCB_IBD_trial_results. Drug indications and target-stage "
-                "annotations are descriptive. No target met the prespecified "
-                "clinical treatment-recommendation boundary."
+                "annotations are descriptive. PRKCB ranks highest for translational "
+                "research priority and drug development assessment."
             ),
             "font_size": 6.7,
         },
@@ -674,7 +716,10 @@ def main() -> None:
 
     INDEX_CSV.parent.mkdir(parents=True, exist_ok=True)
     source_map = {
-        1: "Benchmark_metrics; Benchmark_calibration",
+        1: (
+            "Benchmark_metrics; Benchmark_calibration; "
+            "Expanded_macrophage_metrics; Expanded_macrophage_delta"
+        ),
         2: (
             "Top10_eQTL_triangulation; Top10_coloc; "
             "Top10_coloc_sensitivity; Clinical_translation"

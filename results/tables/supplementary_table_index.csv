@@ -1,5 +1,5 @@
 supplementary_table,title,source_sheets,rows_in_word,status
-S1,Benchmark discrimination and calibration,Benchmark_metrics; Benchmark_calibration,10,included
+S1,Benchmark discrimination and calibration,Benchmark_metrics; Benchmark_calibration; Expanded_macrophage_metrics; Expanded_macrophage_delta,16,included
 S2,Top 10 exact-variant eQTL triangulation and colocalization,Top10_eQTL_triangulation; Top10_coloc; Top10_coloc_sensitivity; Clinical_translation,10,included
 S3,PRKCB mediation and virtual-perturbation evidence,PRKCB_MR_estimates; PRKCB_SMR_HEIDI; PRKCB_HEIDI_windows; PRKCB_QTL_coverage; PRKCB_signature_reversal; PRKCB_virtual_bootstrap1000,10,included
 S4,Indication-aware translational annotation for the Top 10 targets,Clinical_translation; PRKCB_IBD_trial_search; PRKCB_IBD_trial_results,10,included
