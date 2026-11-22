@@ -21,9 +21,8 @@ MANUSCRIPT_COPY = ROOT / "manuscript" / "Title_Page.docx"
 AUDIT = ROOT / "results" / "title_page_audit.json"
 
 TITLE = (
-    "A computational translational evidence ladder for non-coding inflammatory "
-    "bowel disease variants "
-    "prioritizes intestinal macrophage regulatory mechanisms"
+    "Computational prioritization of non-coding inflammatory bowel disease "
+    "variants for intestinal macrophage regulatory mechanisms"
 )
 SHORT_SUMMARY = (
     "An evidence ladder integrating fine-mapping, AlphaGenome 2 predictions, "

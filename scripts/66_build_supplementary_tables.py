@@ -500,8 +500,8 @@ def add_title_page(document: Document) -> None:
     subtitle.alignment = WD_ALIGN_PARAGRAPH.CENTER
     subtitle.paragraph_format.space_after = Pt(24)
     run = subtitle.add_run(
-        "A computational translational evidence ladder for non-coding inflammatory "
-        "bowel disease variants prioritizes intestinal macrophage regulatory mechanisms"
+        "Computational prioritization of non-coding inflammatory bowel disease "
+        "variants for intestinal macrophage regulatory mechanisms"
     )
     run.bold = True
     run.font.name = "Times New Roman"

@@ -19,8 +19,8 @@ COPY = ROOT / "manuscript" / "Manuscript_AlphaGenome2_IBD_clinical_translation.d
 AUDIT = ROOT / "results" / "translational_narrative_audit.json"
 
 TITLE = (
-    "A computational translational evidence ladder for non-coding inflammatory "
-    "bowel disease variants prioritizes intestinal macrophage regulatory mechanisms"
+    "Computational prioritization of non-coding inflammatory bowel disease "
+    "variants for intestinal macrophage regulatory mechanisms"
 )
 
 REPLACEMENTS = {
