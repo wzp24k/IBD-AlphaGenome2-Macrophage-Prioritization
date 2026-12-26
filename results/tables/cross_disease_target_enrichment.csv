@@ -1,0 +1,11 @@
+study_label,disease_group,target_group,group_supported,group_unsupported,other_supported,other_unsupported,odds_ratio,fisher_p,fdr_bh
+RA_Ishigaki_2022,RA,Top 10 IBD macrophage targets,0,10,16,484,0.0,1.0,1.0
+RA_Ishigaki_2022,RA,Active-disease macrophage-state positive targets,1,42,15,452,0.7174603174603175,1.0,1.0
+RA_FinnGen_R12,RA,Top 10 IBD macrophage targets,0,10,6,494,0.0,1.0,1.0
+RA_FinnGen_R12,RA,Active-disease macrophage-state positive targets,1,42,5,462,2.2,0.41211121917156474,1.0
+SLE_Yin_2020,SLE,Top 10 IBD macrophage targets,1,9,13,487,4.162393162393163,0.24487374354610036,1.0
+SLE_Yin_2020,SLE,Active-disease macrophage-state positive targets,1,42,13,454,0.8315018315018315,1.0,1.0
+CAD_Aragam_2022,CAD,Top 10 IBD macrophage targets,0,10,9,491,0.0,1.0,1.0
+CAD_Aragam_2022,CAD,Active-disease macrophage-state positive targets,0,43,9,458,0.0,1.0,1.0
+IBD_FinnGen_R12_strict,IBD,Top 10 IBD macrophage targets,1,9,38,462,1.3508771929824561,0.5519848826665142,1.0
+IBD_FinnGen_R12_strict,IBD,Active-disease macrophage-state positive targets,6,37,33,434,2.1326781326781328,0.12607525282859813,1.0

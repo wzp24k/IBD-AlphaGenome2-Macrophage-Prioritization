@@ -1,0 +1,51 @@
+label,study_id,disease,disease_group,cohort,validation_scope,target_symbol,max_l2g_score,supported_credible_sets,supported,high_confidence,active_disease_multicohort_supported,ibd_target_credible_sets,ibd_target_max_l2g,priority_rank
+CAD_Aragam_2022,GCST90132315,Coronary artery disease,CAD,Aragam 2022 multi-ancestry,cross_disease,TNFSF15,,0,False,False,True,5,0.9032852053642273,1
+IBD_FinnGen_R12_strict,FINNGEN_R12_K11_IBD_STRICT,Inflammatory bowel disease,IBD,FinnGen R12 strict IBD,external_IBD,TNFSF15,0.13881994783878326,0,False,False,True,5,0.9032852053642273,1
+RA_FinnGen_R12,FINNGEN_R12_M13_RHEUMA,Rheumatoid arthritis,RA,FinnGen R12,cross_disease,TNFSF15,,0,False,False,True,5,0.9032852053642273,1
+RA_Ishigaki_2022,GCST90132222,Rheumatoid arthritis,RA,Ishigaki 2022 multi-ancestry,cross_disease,TNFSF15,,0,False,False,True,5,0.9032852053642273,1
+SLE_Yin_2020,GCST011956,Systemic lupus erythematosus,SLE,Yin 2020 East Asian,cross_disease,TNFSF15,,0,False,False,True,5,0.9032852053642273,1
+CAD_Aragam_2022,GCST90132315,Coronary artery disease,CAD,Aragam 2022 multi-ancestry,cross_disease,CXCR2,,0,False,False,True,1,0.9615073204040527,2
+IBD_FinnGen_R12_strict,FINNGEN_R12_K11_IBD_STRICT,Inflammatory bowel disease,IBD,FinnGen R12 strict IBD,external_IBD,CXCR2,,0,False,False,True,1,0.9615073204040527,2
+RA_FinnGen_R12,FINNGEN_R12_M13_RHEUMA,Rheumatoid arthritis,RA,FinnGen R12,cross_disease,CXCR2,,0,False,False,True,1,0.9615073204040527,2
+RA_Ishigaki_2022,GCST90132222,Rheumatoid arthritis,RA,Ishigaki 2022 multi-ancestry,cross_disease,CXCR2,,0,False,False,True,1,0.9615073204040527,2
+SLE_Yin_2020,GCST011956,Systemic lupus erythematosus,SLE,Yin 2020 East Asian,cross_disease,CXCR2,,0,False,False,True,1,0.9615073204040527,2
+CAD_Aragam_2022,GCST90132315,Coronary artery disease,CAD,Aragam 2022 multi-ancestry,cross_disease,PDGFB,,0,False,False,True,2,0.866000771522522,3
+IBD_FinnGen_R12_strict,FINNGEN_R12_K11_IBD_STRICT,Inflammatory bowel disease,IBD,FinnGen R12 strict IBD,external_IBD,PDGFB,0.48236870765686035,0,False,False,True,2,0.866000771522522,3
+RA_FinnGen_R12,FINNGEN_R12_M13_RHEUMA,Rheumatoid arthritis,RA,FinnGen R12,cross_disease,PDGFB,,0,False,False,True,2,0.866000771522522,3
+RA_Ishigaki_2022,GCST90132222,Rheumatoid arthritis,RA,Ishigaki 2022 multi-ancestry,cross_disease,PDGFB,,0,False,False,True,2,0.866000771522522,3
+SLE_Yin_2020,GCST011956,Systemic lupus erythematosus,SLE,Yin 2020 East Asian,cross_disease,PDGFB,,0,False,False,True,2,0.866000771522522,3
+CAD_Aragam_2022,GCST90132315,Coronary artery disease,CAD,Aragam 2022 multi-ancestry,cross_disease,CDYL2,,0,False,False,True,2,0.8123584985733032,4
+IBD_FinnGen_R12_strict,FINNGEN_R12_K11_IBD_STRICT,Inflammatory bowel disease,IBD,FinnGen R12 strict IBD,external_IBD,CDYL2,,0,False,False,True,2,0.8123584985733032,4
+RA_FinnGen_R12,FINNGEN_R12_M13_RHEUMA,Rheumatoid arthritis,RA,FinnGen R12,cross_disease,CDYL2,,0,False,False,True,2,0.8123584985733032,4
+RA_Ishigaki_2022,GCST90132222,Rheumatoid arthritis,RA,Ishigaki 2022 multi-ancestry,cross_disease,CDYL2,,0,False,False,True,2,0.8123584985733032,4
+SLE_Yin_2020,GCST011956,Systemic lupus erythematosus,SLE,Yin 2020 East Asian,cross_disease,CDYL2,,0,False,False,True,2,0.8123584985733032,4
+CAD_Aragam_2022,GCST90132315,Coronary artery disease,CAD,Aragam 2022 multi-ancestry,cross_disease,PRKCB,,0,False,False,True,1,0.8907440304756165,5
+IBD_FinnGen_R12_strict,FINNGEN_R12_K11_IBD_STRICT,Inflammatory bowel disease,IBD,FinnGen R12 strict IBD,external_IBD,PRKCB,,0,False,False,True,1,0.8907440304756165,5
+RA_FinnGen_R12,FINNGEN_R12_M13_RHEUMA,Rheumatoid arthritis,RA,FinnGen R12,cross_disease,PRKCB,,0,False,False,True,1,0.8907440304756165,5
+RA_Ishigaki_2022,GCST90132222,Rheumatoid arthritis,RA,Ishigaki 2022 multi-ancestry,cross_disease,PRKCB,,0,False,False,True,1,0.8907440304756165,5
+SLE_Yin_2020,GCST011956,Systemic lupus erythematosus,SLE,Yin 2020 East Asian,cross_disease,PRKCB,0.7135318517684937,1,True,False,True,1,0.8907440304756165,5
+CAD_Aragam_2022,GCST90132315,Coronary artery disease,CAD,Aragam 2022 multi-ancestry,cross_disease,INAVA,,0,False,False,True,1,0.7730122208595276,6
+IBD_FinnGen_R12_strict,FINNGEN_R12_K11_IBD_STRICT,Inflammatory bowel disease,IBD,FinnGen R12 strict IBD,external_IBD,INAVA,0.6601698994636536,1,True,False,True,1,0.7730122208595276,6
+RA_FinnGen_R12,FINNGEN_R12_M13_RHEUMA,Rheumatoid arthritis,RA,FinnGen R12,cross_disease,INAVA,,0,False,False,True,1,0.7730122208595276,6
+RA_Ishigaki_2022,GCST90132222,Rheumatoid arthritis,RA,Ishigaki 2022 multi-ancestry,cross_disease,INAVA,,0,False,False,True,1,0.7730122208595276,6
+SLE_Yin_2020,GCST011956,Systemic lupus erythematosus,SLE,Yin 2020 East Asian,cross_disease,INAVA,,0,False,False,True,1,0.7730122208595276,6
+CAD_Aragam_2022,GCST90132315,Coronary artery disease,CAD,Aragam 2022 multi-ancestry,cross_disease,MAP3K8,,0,False,False,True,1,0.9324865341186523,7
+IBD_FinnGen_R12_strict,FINNGEN_R12_K11_IBD_STRICT,Inflammatory bowel disease,IBD,FinnGen R12 strict IBD,external_IBD,MAP3K8,,0,False,False,True,1,0.9324865341186523,7
+RA_FinnGen_R12,FINNGEN_R12_M13_RHEUMA,Rheumatoid arthritis,RA,FinnGen R12,cross_disease,MAP3K8,,0,False,False,True,1,0.9324865341186523,7
+RA_Ishigaki_2022,GCST90132222,Rheumatoid arthritis,RA,Ishigaki 2022 multi-ancestry,cross_disease,MAP3K8,,0,False,False,True,1,0.9324865341186523,7
+SLE_Yin_2020,GCST011956,Systemic lupus erythematosus,SLE,Yin 2020 East Asian,cross_disease,MAP3K8,,0,False,False,True,1,0.9324865341186523,7
+CAD_Aragam_2022,GCST90132315,Coronary artery disease,CAD,Aragam 2022 multi-ancestry,cross_disease,CHSY3,,0,False,False,True,2,0.5236560702323914,8
+IBD_FinnGen_R12_strict,FINNGEN_R12_K11_IBD_STRICT,Inflammatory bowel disease,IBD,FinnGen R12 strict IBD,external_IBD,CHSY3,,0,False,False,True,2,0.5236560702323914,8
+RA_FinnGen_R12,FINNGEN_R12_M13_RHEUMA,Rheumatoid arthritis,RA,FinnGen R12,cross_disease,CHSY3,,0,False,False,True,2,0.5236560702323914,8
+RA_Ishigaki_2022,GCST90132222,Rheumatoid arthritis,RA,Ishigaki 2022 multi-ancestry,cross_disease,CHSY3,,0,False,False,True,2,0.5236560702323914,8
+SLE_Yin_2020,GCST011956,Systemic lupus erythematosus,SLE,Yin 2020 East Asian,cross_disease,CHSY3,,0,False,False,True,2,0.5236560702323914,8
+CAD_Aragam_2022,GCST90132315,Coronary artery disease,CAD,Aragam 2022 multi-ancestry,cross_disease,PLAU,,0,False,False,True,1,0.977104902267456,9
+IBD_FinnGen_R12_strict,FINNGEN_R12_K11_IBD_STRICT,Inflammatory bowel disease,IBD,FinnGen R12 strict IBD,external_IBD,PLAU,0.4455256462097168,0,False,False,True,1,0.977104902267456,9
+RA_FinnGen_R12,FINNGEN_R12_M13_RHEUMA,Rheumatoid arthritis,RA,FinnGen R12,cross_disease,PLAU,,0,False,False,True,1,0.977104902267456,9
+RA_Ishigaki_2022,GCST90132222,Rheumatoid arthritis,RA,Ishigaki 2022 multi-ancestry,cross_disease,PLAU,,0,False,False,True,1,0.977104902267456,9
+SLE_Yin_2020,GCST011956,Systemic lupus erythematosus,SLE,Yin 2020 East Asian,cross_disease,PLAU,,0,False,False,True,1,0.977104902267456,9
+CAD_Aragam_2022,GCST90132315,Coronary artery disease,CAD,Aragam 2022 multi-ancestry,cross_disease,DENND1B,,0,False,False,True,1,0.837285041809082,10
+IBD_FinnGen_R12_strict,FINNGEN_R12_K11_IBD_STRICT,Inflammatory bowel disease,IBD,FinnGen R12 strict IBD,external_IBD,DENND1B,,0,False,False,True,1,0.837285041809082,10
+RA_FinnGen_R12,FINNGEN_R12_M13_RHEUMA,Rheumatoid arthritis,RA,FinnGen R12,cross_disease,DENND1B,,0,False,False,True,1,0.837285041809082,10
+RA_Ishigaki_2022,GCST90132222,Rheumatoid arthritis,RA,Ishigaki 2022 multi-ancestry,cross_disease,DENND1B,,0,False,False,True,1,0.837285041809082,10
+SLE_Yin_2020,GCST011956,Systemic lupus erythematosus,SLE,Yin 2020 East Asian,cross_disease,DENND1B,,0,False,False,True,1,0.837285041809082,10
