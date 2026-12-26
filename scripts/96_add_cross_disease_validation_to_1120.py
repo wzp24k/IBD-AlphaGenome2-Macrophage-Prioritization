@@ -288,6 +288,25 @@ def main() -> None:
     for run in key_message_two.runs[1:]:
         run.text = ""
 
+    replace_paragraph_text(
+        find_paragraph(
+            document,
+            "Cross-ancestry validation used East Asian IBD GWAS",
+        ),
+        (
+            "Cross-ancestry validation used East Asian IBD GWAS GCST90432182 "
+            "and the combined, Crohn and UC summary statistics. PRKCB cis-MR "
+            "was recalculated in each cohort with the eQTL instruments."
+        ),
+        (
+            "Cross-ancestry subgroup analysis used the East Asian IBD GWAS "
+            "component GCST90432182, which is nested within the combined "
+            "multi-ancestry discovery study GCST90292538, and the combined, "
+            "Crohn and UC summary statistics. PRKCB cis-MR was recalculated in "
+            "each cohort with the eQTL instruments."
+        ),
+    )
+
     results_anchor = find_paragraph(
         document,
         "Benchmark metrics, calibration and paired model comparisons",
@@ -384,6 +403,10 @@ def main() -> None:
                 "10.1038/s41588-022-01233-6",
                 "10.1038/s41586-022-05473-8",
             ]
+        ),
+        "nested_cross_ancestry_component_disclosed": (
+            "nested within the combined multi-ancestry discovery study"
+            in full_text
         ),
         "no_active_list_numbering": not any(
             paragraph._p.pPr is not None

@@ -62,6 +62,7 @@
     "first_citation_order_1_to_48": true,
     "abstract_at_most_200_words": true,
     "new_dois_present": true,
+    "nested_cross_ancestry_component_disclosed": true,
     "no_active_list_numbering": true
   }
 }

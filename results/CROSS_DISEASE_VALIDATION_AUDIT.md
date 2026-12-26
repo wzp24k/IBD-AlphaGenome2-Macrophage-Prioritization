@@ -42,6 +42,11 @@ The new evidence adds one independent exact-variant IBD replication
 inflammatory or cardiometabolic diseases. The manuscript therefore reports
 both results together.
 
+The existing East Asian IBD MR study `GCST90432182` is nested within the
+combined multi-ancestry discovery study `GCST90292538`. The manuscript now
+describes it as a cross-ancestry subgroup sensitivity analysis rather than
+an independent external replication.
+
 ## Primary output files
 
 - `results/tables/cross_disease_study_metadata.csv`
