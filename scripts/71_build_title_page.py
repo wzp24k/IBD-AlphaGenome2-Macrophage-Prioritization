@@ -26,10 +26,10 @@ TITLE = (
 )
 SHORT_SUMMARY = (
     "An evidence ladder integrating fine-mapping, AlphaGenome 2 predictions, "
-    "macrophage context, independent genetic evidence, a strong cis-pQTL and "
-    "treatment-response programs identifies PRKCB as the leading translational "
-    "candidate for experimental validation and drug development assessment, "
-    "alongside PDGFB as the leading macrophage-regulatory candidate."
+    "macrophage context, independent genetic and cross-disease validation, and "
+    "experimental target perturbation identifies PRKCB as the leading causally "
+    "validated therapeutic target, alongside PDGFB as the leading "
+    "macrophage-regulatory candidate."
 )
 AUTHORS = [
     ("Zhipeng Wang", "1*"),

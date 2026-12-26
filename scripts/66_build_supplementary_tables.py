@@ -28,6 +28,9 @@ OUTPUT = ROOT / "Supplementary_Tables.docx"
 MANUSCRIPT_COPY = ROOT / "manuscript" / "Supplementary_Tables.docx"
 INDEX_CSV = ROOT / "results" / "tables" / "supplementary_table_index.csv"
 AUDIT_JSON = ROOT / "results" / "supplementary_tables_audit.json"
+PRKCB_CAUSAL = (
+    ROOT / "results" / "tables" / "prkcb_external_causal_validation.csv"
+)
 
 
 def value_text(value: object) -> str:
@@ -166,6 +169,7 @@ def build_prkcb_table(
     virtual: pd.DataFrame,
     sun_pqtl_mr: pd.DataFrame,
     sun_pqtl_coloc: pd.DataFrame,
+    causal: pd.DataFrame,
 ) -> list[list[str]]:
     mr_001 = mr[mr["clump_r2_threshold"].eq(0.01)]
     ivw = mr_001[mr_001["method"].eq("IVW_random_effects")].iloc[0]
@@ -271,6 +275,20 @@ def build_prkcb_table(
             f'95% CI {interval_text(active_jak["ci_low"], active_jak["ci_high"])}',
             "Computational prediction, not experimental causality",
         ],
+        [
+            "Independent macrophage perturbation",
+            "Prkcb knockout, Vps16 knockdown and ruboxistaurin",
+            "PRKCB loss reduced intracellular M. avium survival",
+            "Phagosomal acidification increased; inhibitor added no activity with Prkcb loss",
+            "Cross-disease primary macrophage causal validation",
+        ],
+        [
+            "Human monocyte knockdown-rescue",
+            "TNF-alpha-stimulated rheumatoid arthritis model",
+            "PRKCB knockdown reduced CTSL and phosphorylated NF-kB",
+            "CTSL restoration partially recovered NF-kB signaling",
+            "Cross-disease monocyte causal validation; rs7404003 remains IBD-specific",
+        ],
     ]
 
 
@@ -311,6 +329,13 @@ def build_translation_table(source: pd.DataFrame) -> list[list[str]]:
             if pd.isna(row["ibd_indication_drugs"])
             else str(row["ibd_indication_drugs"]).replace(";", ", ")
         )
+        experimental = pretty_experimental_support(row["experimental_support"])
+        translational_priority = row["translational_priority"]
+        if row["target"] == "PRKCB":
+            experimental = "Macrophage knockout; monocyte knockdown-rescue"
+            translational_priority = (
+                "Cross-disease causally validated therapeutic target"
+            )
         rows.append(
             [
                 str(int(row["priority_rank"])),
@@ -318,11 +343,11 @@ def build_translation_table(source: pd.DataFrame) -> list[list[str]]:
                 external,
                 value_text(bool(row["exact_variant_eqtl"])),
                 value_text(bool(row["formal_colocalization"])),
-                pretty_experimental_support(row["experimental_support"]),
+                experimental,
                 stage,
                 drugs,
                 pretty_risk_direction(row["risk_effect_on_target"]),
-                row["translational_priority"],
+                translational_priority,
             ]
         )
     return rows
@@ -584,6 +609,7 @@ def main() -> None:
     )
     sun_pqtl_mr = pd.read_excel(WORKBOOK, sheet_name="Sun2018_pQTL_MR")
     sun_pqtl_coloc = pd.read_excel(WORKBOOK, sheet_name="Sun2018_pQTL_coloc")
+    causal = pd.read_csv(PRKCB_CAUSAL)
 
     tables = [
         {
@@ -646,7 +672,7 @@ def main() -> None:
             "font_size": 7.0,
         },
         {
-            "title": "PRKCB mediation and virtual-perturbation evidence",
+            "title": "PRKCB mediation, external perturbation and virtual evidence",
             "headers": [
                 "Analysis",
                 "Dataset or comparison",
@@ -662,6 +688,7 @@ def main() -> None:
                 virtual,
                 sun_pqtl_mr,
                 sun_pqtl_coloc,
+                causal,
             ),
             "note": (
                 "Source worksheets: PRKCB_MR_estimates, PRKCB_SMR_HEIDI, "
@@ -669,7 +696,9 @@ def main() -> None:
                 "PRKCB_signature_reversal and PRKCB_virtual_bootstrap1000. "
                 "Sun2018_pQTL_MR and Sun2018_pQTL_coloc provide the protein layer. "
                 "SMR and HEIDI analyses are summary-statistic implementations. "
-                "Virtual knockdown provides a computational prediction."
+                "Virtual knockdown provides a computational prediction. "
+                "Zheng 2025 supplies primary macrophage knockout and genotype-dependent "
+                "inhibitor evidence; Wang 2026 supplies human monocyte knockdown-rescue evidence."
             ),
             "font_size": 7.2,
         },
@@ -691,8 +720,8 @@ def main() -> None:
             "note": (
                 "Source worksheets: Clinical_translation, PRKCB_IBD_trial_search "
                 "and PRKCB_IBD_trial_results. Drug indications and target-stage "
-                "annotations are descriptive. PRKCB ranks highest for translational "
-                "research priority and drug development assessment."
+                "annotations are descriptive. PRKCB ranks highest as a cross-disease "
+                "causally validated macrophage and monocyte therapeutic target."
             ),
             "font_size": 6.7,
         },
@@ -727,7 +756,7 @@ def main() -> None:
         3: (
             "PRKCB_MR_estimates; PRKCB_SMR_HEIDI; PRKCB_HEIDI_windows; "
             "PRKCB_QTL_coverage; PRKCB_signature_reversal; "
-            "PRKCB_virtual_bootstrap1000"
+            "PRKCB_virtual_bootstrap1000; PRKCB_causal_validation"
         ),
         4: (
             "Clinical_translation; PRKCB_IBD_trial_search; "
