@@ -1,0 +1,10 @@
+{
+  "molecules": 7,
+  "raw_activity_rows": 149,
+  "usable_activity_rows": 123,
+  "matched_selectivity_pairs": 59,
+  "all_lead_molecules_have_prkcb_data": true,
+  "structure_count": 7,
+  "best_structure": "9C5F",
+  "all_checks_pass": true
+}

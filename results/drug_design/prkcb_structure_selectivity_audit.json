@@ -1,0 +1,8 @@
+{
+  "structure": "9S9T",
+  "ligand": "LY4 (ruboxistaurin)",
+  "core_contact_residues": 20,
+  "isoform_variable_contacts": 10,
+  "engineered_mutation_detected": true,
+  "all_checks_pass": true
+}

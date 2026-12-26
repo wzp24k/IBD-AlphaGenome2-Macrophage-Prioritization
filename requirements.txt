@@ -4,6 +4,7 @@ alphagenome==2.0.0
 anndata==0.13.4
 annotated-types==0.8.0
 array-api-compat==1.16.0
+biopython==1.89
 certifi==2026.10.23
 charset-normalizer==3.5.2
 cloudpickle==3.1.2

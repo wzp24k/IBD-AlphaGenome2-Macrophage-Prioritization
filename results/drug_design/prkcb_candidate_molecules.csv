@@ -1,0 +1,8 @@
+drug,molecule_chembl_id,pref_name,max_phase,first_approval,molecule_type,canonical_smiles
+Ruboxistaurin,CHEMBL91829,RUBOXISTAURIN,3.0,,Small molecule,CN(C)C[C@@H]1CCn2cc(c3ccccc32)C2=C(C(=O)NC2=O)c2cn(c3ccccc23)CCO1
+Enzastaurin,CHEMBL300138,ENZASTAURIN,3.0,,Small molecule,Cn1cc(C2=C(c3cn(C4CCN(Cc5ccccn5)CC4)c4ccccc34)C(=O)NC2=O)c2ccccc21
+Sotrastaurin,CHEMBL565612,SOTRASTAURIN,2.0,,Small molecule,CN1CCN(c2nc(C3=C(c4c[nH]c5ccccc45)C(=O)NC3=O)c3ccccc3n2)CC1
+Midostaurin,CHEMBL608533,MIDOSTAURIN,4.0,2017.0,Small molecule,CO[C@@H]1[C@H](N(C)C(=O)c2ccccc2)C[C@H]2O[C@]1(C)n1c3ccccc3c3c4c(c5c6ccccc6n2c5c31)C(=O)NC4
+GSK-690693,CHEMBL494089,GSK-690693,1.0,,Small molecule,CCn1c(-c2nonc2N)nc2c(C#CC(C)(C)O)ncc(OC[C@H]3CCCNC3)c21
+UCN-01,CHEMBL574737,UCN-01,2.0,,Small molecule,CN[C@@H]1C[C@H]2O[C@@](C)([C@@H]1OC)n1c3ccccc3c3c4c(c5c6ccccc6n2c5c31)C(=O)N[C@H]4O
+CEP-2563,CHEMBL6069183,CEP-2563,1.0,,Small molecule,CO[C@]1(COC(=O)CCNC(=O)[C@@H](N)CCCCN)C[C@H]2O[C@]1(C)n1c3ccccc3c3c4c(c5c6ccccc6n2c5c31)C(=O)NC4

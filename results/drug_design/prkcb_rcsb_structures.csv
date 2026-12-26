@@ -1,0 +1,8 @@
+entry_id,title,resolution_angstrom,experimental_method,polymer_entity_count,nonpolymer_entity_count,deposited_date,release_date
+9C5F,Crystal Structure Analysis of human PRKCB,2.41,,1,2,2024-06-06T00:00:00.000+00:00,2026-01-21T00:00:00.000+00:00
+8SE3,Structure of Full-length Human Protein Kinase C Beta 1 (PKCBI) in the Active Conformation,2.6,,1,2,2023-04-07T00:00:00.000+00:00,2025-08-20T00:00:00.000+00:00
+8SE4,Structure of Full-length Human Protein Kinase C Beta 1 (PKCBI) in the Active and Inactive Conformation,2.68,,1,2,2023-04-07T00:00:00.000+00:00,2025-08-20T00:00:00.000+00:00
+8SE2,Structure of Full-length Human Protein Kinase C Beta 1 (PKCBI) in the Active and Inactive Conformation Soaked in Manganese Chloride,2.95,,1,5,2023-04-07T00:00:00.000+00:00,2025-08-20T00:00:00.000+00:00
+8SE1,Structure of Full-length Human Protein Kinase C Beta 2 (PKCBII) in the Inactive Conformation,3.32,,1,3,2023-04-07T00:00:00.000+00:00,2025-08-20T00:00:00.000+00:00
+9S9T,"Structure of human PKCBeta Kinase domain with Ruboxistaurin, D427N mutant",3.425,,1,1,2025-08-06T00:00:00.000+00:00,2025-11-05T00:00:00.000+00:00
+3PFQ,Crystal Structure and Allosteric Activation of Protein Kinase C beta II,4.0,,1,3,2010-10-28T00:00:00.000+00:00,2011-02-02T00:00:00.000+00:00
