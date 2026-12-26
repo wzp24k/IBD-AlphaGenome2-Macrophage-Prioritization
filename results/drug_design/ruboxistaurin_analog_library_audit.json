@@ -1,0 +1,8 @@
+{
+  "similarity_threshold": 50,
+  "raw_similar_molecules": 42,
+  "unique_parent_molecules": 39,
+  "parent_molecules_with_pkc_activity": 30,
+  "parents_with_prkcb_activity": 24,
+  "all_checks_pass": true
+}

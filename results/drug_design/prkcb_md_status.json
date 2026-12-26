@@ -1,0 +1,18 @@
+{
+  "status": "not_run",
+  "reason": "OpenMM/OpenFF dependency installation did not complete in the available network environment.",
+  "trajectories_generated": 0,
+  "docking_only_substitution_used": false,
+  "required_environment": [
+    "OpenMM",
+    "OpenFF Toolkit",
+    "RDKit",
+    "PDBFixer",
+    "ligand topology and force-field parameterization"
+  ],
+  "ready_inputs": [
+    "PRKCB_9S9T_receptor.pdbqt",
+    "ligands_pdbqt",
+    "docking_poses"
+  ]
+}

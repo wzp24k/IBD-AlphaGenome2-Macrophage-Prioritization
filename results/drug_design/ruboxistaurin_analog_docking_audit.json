@@ -1,0 +1,11 @@
+{
+  "analog_parents": 39,
+  "pubchem_3d_available": 39,
+  "pdbqt_ligands": 39,
+  "docking_success": 39,
+  "docking_scored": 39,
+  "workers": 12,
+  "exhaustiveness": 4,
+  "grid_size_angstrom": 26.0,
+  "all_checks_pass": true
+}
