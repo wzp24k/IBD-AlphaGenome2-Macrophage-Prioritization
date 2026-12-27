@@ -1,0 +1,16 @@
+active_chembl_id,vina_returncode,vina_flexible_affinity_kcal_mol,vina_flexible_pose_path,flexible_torsions,flexible_pose_contact_residues,flexible_crystal_contact_overlap,flexible_crystal_contact_overlap_fraction,flexible_variable_hotspots_contacted,flexible_variable_hotspot_residues
+CHEMBL91829,0,-8.054,D:\TT paper\1111Systematic Prioritization of Non-coding\work\drug_design\vina_flexible\poses\CHEMBL91829_flex.pdbqt,4,20,18,0.9,7,420;422;423;424;430;473;483
+CHEMBL311543,0,-8.222,D:\TT paper\1111Systematic Prioritization of Non-coding\work\drug_design\vina_flexible\poses\CHEMBL311543_flex.pdbqt,3,20,19,0.95,7,404;420;422;423;430;473;483
+CHEMBL292495,0,-9.432,D:\TT paper\1111Systematic Prioritization of Non-coding\work\drug_design\vina_flexible\poses\CHEMBL292495_flex.pdbqt,2,21,19,0.95,7,404;420;422;423;430;473;483
+CHEMBL316239,0,-8.633,D:\TT paper\1111Systematic Prioritization of Non-coding\work\drug_design\vina_flexible\poses\CHEMBL316239_flex.pdbqt,2,20,19,0.95,7,404;420;422;423;430;473;483
+CHEMBL91959,0,-9.163,D:\TT paper\1111Systematic Prioritization of Non-coding\work\drug_design\vina_flexible\poses\CHEMBL91959_flex.pdbqt,3,20,18,0.9,7,420;422;423;424;430;473;483
+CHEMBL315357,0,-9.202,D:\TT paper\1111Systematic Prioritization of Non-coding\work\drug_design\vina_flexible\poses\CHEMBL315357_flex.pdbqt,2,20,18,0.9,7,420;422;423;424;430;473;483
+CHEMBL419866,0,-9.033,D:\TT paper\1111Systematic Prioritization of Non-coding\work\drug_design\vina_flexible\poses\CHEMBL419866_flex.pdbqt,2,21,18,0.9,7,420;422;423;424;430;473;483
+CHEMBL340259,0,-1.37,D:\TT paper\1111Systematic Prioritization of Non-coding\work\drug_design\vina_flexible\poses\CHEMBL340259_flex.pdbqt,0,13,10,0.5,2,430;483
+CHEMBL106384,0,-6.385,D:\TT paper\1111Systematic Prioritization of Non-coding\work\drug_design\vina_flexible\poses\CHEMBL106384_flex.pdbqt,2,13,11,0.55,3,422;430;473
+CHEMBL315389,0,-9.459,D:\TT paper\1111Systematic Prioritization of Non-coding\work\drug_design\vina_flexible\poses\CHEMBL315389_flex.pdbqt,4,22,18,0.9,6,404;420;423;430;473;483
+CHEMBL198514,0,-10.919,D:\TT paper\1111Systematic Prioritization of Non-coding\work\drug_design\vina_flexible\poses\CHEMBL198514_flex.pdbqt,0,20,19,0.95,8,404;420;422;423;424;430;473;483
+CHEMBL384535,0,-10.205,D:\TT paper\1111Systematic Prioritization of Non-coding\work\drug_design\vina_flexible\poses\CHEMBL384535_flex.pdbqt,4,19,18,0.9,7,404;420;422;423;430;473;483
+CHEMBL131035,0,-9.898,D:\TT paper\1111Systematic Prioritization of Non-coding\work\drug_design\vina_flexible\poses\CHEMBL131035_flex.pdbqt,0,19,18,0.9,7,404;420;422;423;430;473;483
+CHEMBL334555,0,-9.769,D:\TT paper\1111Systematic Prioritization of Non-coding\work\drug_design\vina_flexible\poses\CHEMBL334555_flex.pdbqt,0,18,17,0.85,6,420;422;423;430;473;483
+CHEMBL372117,0,-10.264,D:\TT paper\1111Systematic Prioritization of Non-coding\work\drug_design\vina_flexible\poses\CHEMBL372117_flex.pdbqt,0,21,19,0.95,7,404;420;422;423;430;473;483

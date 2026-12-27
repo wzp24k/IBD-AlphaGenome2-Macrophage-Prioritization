@@ -1,0 +1,8 @@
+{
+  "flexible_poses": 15,
+  "flexible_docking_success": 15,
+  "flexible_affinity_present": 15,
+  "ruboxistaurin_flexible_affinity": -8.054,
+  "ruboxistaurin_flexible_contact_fraction": 0.9,
+  "all_checks_pass": true
+}

@@ -23,6 +23,9 @@ REPORT = DRUG_DIR / "RUBOXISTAURIN_ANALOG_SCREENING_REPORT.md"
 def main() -> None:
     table = pd.read_csv(RANKING)
     measured = table["prkcb_max_pchembl"].notna().copy()
+    table["display_docking_affinity"] = table[
+        "vina_flexible_affinity_kcal_mol"
+    ].fillna(table["vina_affinity_kcal_mol"])
     measured_table = table[measured].copy()
     docking_only = table[~measured].copy()
 
@@ -32,7 +35,7 @@ def main() -> None:
         measured_table["minimum_matched_selectivity_fold"].fillna(1)
     )
     scatter = ax.scatter(
-        measured_table["vina_affinity_kcal_mol"],
+        measured_table["display_docking_affinity"],
         measured_table["prkcb_max_pchembl"],
         c=selectivity,
         s=40 + 90 * measured_table["qed_weighted"].fillna(0),
@@ -60,13 +63,13 @@ def main() -> None:
             label = annotation_ids[row["active_chembl_id"]]
             ax.annotate(
                 label,
-                (row["vina_affinity_kcal_mol"], row["prkcb_max_pchembl"]),
+                (row["display_docking_affinity"], row["prkcb_max_pchembl"]),
                 xytext=annotation_offsets[label],
                 textcoords="offset points",
                 fontsize=7,
                 arrowprops={"arrowstyle": "-", "color": "#555555", "lw": 0.6},
             )
-    ax.axvline(-8.171, color="#9b2226", linestyle="--", linewidth=1)
+    ax.axvline(-8.054, color="#9b2226", linestyle="--", linewidth=1)
     ax.set_xlabel("Vina affinity (kcal/mol; more negative is favorable)")
     ax.set_ylabel("PRKCB pChEMBL")
     ax.set_title("Measured PRKCB analogs", loc="left", fontweight="bold")
@@ -82,10 +85,10 @@ def main() -> None:
     )
     ax.barh(
         top_virtual["active_chembl_id"],
-        top_virtual["vina_affinity_kcal_mol"],
+        top_virtual["display_docking_affinity"],
         color=colors,
     )
-    ax.axvline(-8.171, color="#9b2226", linestyle="--", linewidth=1)
+    ax.axvline(-8.054, color="#9b2226", linestyle="--", linewidth=1)
     ax.invert_yaxis()
     ax.set_xlabel("Vina affinity (kcal/mol)")
     ax.set_title("Unmeasured docking opportunities", loc="left", fontweight="bold")
@@ -143,11 +146,14 @@ def main() -> None:
 - Parents with PRKCB activity: 24.
 - PubChem 3D structures available: 39.
 - Vina rigid-conformer docking completed successfully: 39/39.
+- Top 15 candidates were regenerated with flexible torsion trees and redocked
+  successfully with Vina.
 
 The docking box was reduced from 26 to 16 Angstrom around the
 ruboxistaurin-bound `9S9T` pocket after contact auditing showed alternate-site
-poses in the larger box. Ruboxistaurin retained 15/20 crystal-contacts;
-`CHEMBL311543` retained 10/20, `CHEMBL91959` retained 13/20,
+poses in the larger box. After flexible-torsion redocking, ruboxistaurin
+retained 18/20 crystal-contacts; `CHEMBL311543` retained 19/20,
+`CHEMBL91959` retained 18/20,
 `CHEMBL292495` retained 19/20 and `CHEMBL316239` retained 19/20.
 
 ## Measured candidates
@@ -161,7 +167,7 @@ The top measured analogues were:
             f"- `{row['active_chembl_id']}`: PRKCB pChEMBL "
             f"{row['prkcb_max_pchembl']:.2f}, minimum matched selectivity "
             f"{row['minimum_matched_selectivity_fold']:.1f}-fold, Vina "
-            f"{row['vina_affinity_kcal_mol']:.2f} kcal/mol, "
+            f"{row['display_docking_affinity']:.2f} kcal/mol, "
             f"{row['integrated_tier']}.\n"
         )
     report += """
@@ -179,15 +185,14 @@ The following molecules lack usable PRKCB activity and must remain virtual:
         report += (
             f"- `{row['active_chembl_id']}`: similarity "
             f"{row['similarity']:.1f}%, Vina "
-            f"{row['vina_affinity_kcal_mol']:.2f} kcal/mol, "
+            f"{row['display_docking_affinity']:.2f} kcal/mol, "
             f"MW {row['full_mwt']:.1f}, logP {row['alogp']:.2f}, "
             f"{row['admet_proxy_class']} ADMET-proxy risk.\n"
         )
     report += """
-The unmeasured molecules with very favorable rigid-docking scores should
-receive flexible redocking before synthesis. Their scores can be affected by
-the selected PubChem conformer and by fixing all ligand atoms in one rigid
-root.
+The unmeasured molecules with favorable docking scores still require
+independent torsion-tree verification before synthesis. Their scores can be
+affected by the chosen PubChem conformer, atom typing and charge assignment.
 
 ## Molecular dynamics status
 
