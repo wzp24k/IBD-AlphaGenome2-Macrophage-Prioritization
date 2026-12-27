@@ -56,11 +56,32 @@ affected by the chosen PubChem conformer, atom typing and charge assignment.
 
 ## Molecular dynamics status
 
-The OpenMM/OpenFF environment was not available in the current session, and
-the dependency installation could not complete reliably. Consequently, no
-molecular-dynamics trajectories were generated. The prepared receptor
-`9S9T`, ligand structures, docked poses and force-field selection do not
-replace a completed equilibration and production run.
+The isolated OpenMM environment was installed with OpenMM 8.6.1,
+OpenFF Toolkit 0.18.0, OpenFF Interchange 0.5.2, RDKit 2026.09.03,
+PDBFixer 1.12 and Meeko 0.9.0.
+
+Two 7 ps all-atom pilot trajectories completed for ruboxistaurin
+(`CHEMBL91829`) and its N-demethyl analogue (`CHEMBL311543`). Each job used
+1 ps NVT, 1 ps NPT and 5 ps production MD. The two jobs ran concurrently with
+22 OpenMM CPU threads each. Protein and solvent used Amber14/ff14SB and
+TIP3P with ions at 0.15 M; the ligand used OpenFF 2.1.0 with Gasteiger
+partial charges. The frozen crystal fragments retained five resolved
+segments, and bonds across missing experimental loops were explicitly
+removed.
+
+| Ligand | Mean ligand heavy-atom RMSD (nm) | Final ligand RMSD (nm) | Mean crystal-contact retention | Mean protein C-alpha RMSD (nm) |
+|---|---:|---:|---:|---:|
+| Ruboxistaurin (`CHEMBL91829`) | 0.101 | 0.112 | 66% | 0.078 |
+| N-demethyl analogue (`CHEMBL311543`) | 0.104 | 0.122 | 51% | 0.085 |
+
+Ruboxistaurin retained a higher mean fraction of the 20 crystallographic
+contact residues than its N-demethyl analogue. This is a favorable
+short-timescale observation, not evidence of thermodynamic stability.
+The 5 ps production time is a computational smoke test and cannot replace
+100 ns to microsecond unbiased trajectories, replicate seeds,
+AM1-BCC/RESP parameterization, free-energy calculations, or experimental
+binding measurements. Difference between the two contact-retention values
+was not assigned a statistical confidence interval.
 
 ## ADMET proxy
 
@@ -77,3 +98,6 @@ No compound is advanced solely for a favorable ADMET-proxy class.
    of its higher molecular weight.
 4. Redock the docking-only candidates with flexible torsion trees and
    multiple conformers before any synthesis decision.
+5. Treat the completed 7 ps trajectories as an infrastructure and pose
+   stability check. Select compounds for synthesis only after longer
+   independent MD replicates and experimental binding or cellular assays.

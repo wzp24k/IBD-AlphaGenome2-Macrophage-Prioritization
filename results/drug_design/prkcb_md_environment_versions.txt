@@ -1,0 +1,17 @@
+PRKCB molecular-dynamics environment
+Date verified: 2026-12-27
+Interpreter: work/prkcb_md_env/python.exe
+
+OpenMM 8.6.1
+openff-toolkit 0.18.0
+openff-interchange 0.5.2
+RDKit 2026.09.3
+PDBFixer 1.12
+Meeko 0.9.0
+
+Available OpenMM platforms: Reference, CPU, OpenCL.
+openmmforcefields and AmberTools are not installed in this environment.
+Ligand partial charges therefore use RDKit Gasteiger charges before
+OpenFF 2.1.0 parameterization. AM1-BCC/RESP charges require a separate
+QM/AmberTools environment for production calculations.
+

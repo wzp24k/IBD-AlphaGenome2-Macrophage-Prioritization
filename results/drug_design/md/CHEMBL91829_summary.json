@@ -1,0 +1,22 @@
+{
+  "molecule_id": "CHEMBL91829",
+  "ligand_pose_input": "D:\\TT paper\\1111Systematic Prioritization of Non-coding\\work\\drug_design\\vina_flexible\\poses\\CHEMBL91829_flex.pdbqt",
+  "solvent_without_overlap_pdb": "D:\\TT paper\\1111Systematic Prioritization of Non-coding\\work\\drug_design\\md\\CHEMBL91829_solvent_without_overlap.pdb",
+  "n_atoms": 55252,
+  "n_constraints": 52598,
+  "ligand_charge_model": "Gasteiger",
+  "forcefield_protein_water": "amber14-all (ff14SB) + tip3pfb",
+  "forcefield_ligand": "openff-2.1.0",
+  "minimized_potential_energy_kj_mol": -752662.0938338604,
+  "nvt_ps": 1.0,
+  "npt_ps": 1.0,
+  "production_ps": 5.0,
+  "mean_ligand_heavy_rmsd_nm": 0.101376,
+  "final_ligand_heavy_rmsd_nm": 0.111712,
+  "mean_protein_ca_rmsd_nm": 0.0778808,
+  "final_protein_ca_rmsd_nm": 0.085532,
+  "mean_crystal_contact_fraction": 0.66,
+  "final_crystal_contact_fraction": 0.6,
+  "elapsed_seconds": 406.0856776237488,
+  "threads": 22
+}
