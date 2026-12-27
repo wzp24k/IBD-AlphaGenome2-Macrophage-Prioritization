@@ -1,0 +1,19 @@
+{
+  "molecule_id": "RBX-F27",
+  "replicate": 2,
+  "random_seed": 20263002,
+  "threads": 22,
+  "n_atoms": 55252,
+  "minimized_potential_energy_kj_mol": -753884.2375999657,
+  "nvt_ps": 1.0,
+  "npt_ps": 1.0,
+  "production_ps": 5.0,
+  "production_start_pdb": "D:\\TT paper\\1111Systematic Prioritization of Non-coding\\results\\drug_design\\rbx_f27_md\\rep2_production_start.pdb",
+  "mean_ligand_heavy_rmsd_nm": 0.1166776,
+  "final_ligand_heavy_rmsd_nm": 0.141858,
+  "mean_protein_ca_rmsd_nm": 0.08163959999999999,
+  "final_protein_ca_rmsd_nm": 0.085205,
+  "mean_crystal_contact_fraction": 0.6599999999999999,
+  "final_crystal_contact_fraction": 0.65,
+  "coordinates_finite": true
+}

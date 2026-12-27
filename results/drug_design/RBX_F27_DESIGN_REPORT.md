@@ -44,6 +44,27 @@ of the 20 crystallographic contact positions in the replicate docking runs.
 The mean direct heavy-atom RMSD among its three top poses was
 0.084 A.
 
+## Independent short-molecule dynamics
+
+Two independent 7 ps OpenMM pilots were started from the same RBX-F27 pose
+with different thermostat/barostat seeds. Each used 1 ps NVT, 1 ps NPT,
+5 ps production MD, 55,252 atoms and 22 CPU threads. Both trajectories
+completed with finite coordinates and exactly reproduced independent MDTraj
+contact calculations.
+
+| Replicate | Mean ligand heavy-atom RMSD nm | Final nm | Mean crystal contact fraction |
+|---|---:|---:|---:|
+| 1 | 0.089 | 0.103 | 82% |
+| 2 | 0.117 | 0.142 | 66% |
+| Mean | 0.103 | 0.123 | 74% |
+
+The two RBX-F27 runs retained on average 74% of crystallographic contacts,
+comparable to the corrected 5 ps Ruboxistaurin pilot (73%). RBX-F27 ligand
+RMSD was higher than the single Ruboxistaurin pilot (0.078 nm). Thus the
+replicated docking advantage is clear in the docking protocol, while the
+very short MD pilots do not establish superior dynamic stability. Neither
+short trajectory can rank binding affinity.
+
 ## Interpretation
 
 RBX-F27 is a computational lead series proposal. The fluorine substitution

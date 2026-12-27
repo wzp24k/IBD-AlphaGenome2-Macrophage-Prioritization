@@ -1,0 +1,163 @@
+{
+  "trajectories": [
+    {
+      "molecule_id": "RBX-F27",
+      "frames_read": 5,
+      "atoms_per_frame": 55252,
+      "dcd_bytes": 3315796,
+      "state_rows": 5,
+      "all_state_energies_finite": true,
+      "temperature_range_k": [
+        301.18982313641817,
+        317.17158177151225
+      ],
+      "contact_count_max_abs_difference_vs_reporter": 0,
+      "contact_fraction_max_abs_difference_vs_reporter": 0.0,
+      "ligand_rmsd_max_abs_difference_vs_reporter_nm": 8.081836686005262e-06,
+      "protein_rmsd_max_abs_difference_vs_reporter_nm": 3.290439900147102e-06,
+      "independent_production_reference_metrics": [
+        {
+          "frame": 0,
+          "time_ps": 0.0,
+          "ligand_rmsd_nm": 0.07723090991386841,
+          "protein_rmsd_nm": 0.06171070956009985,
+          "contact_residues": 16,
+          "crystal_contact_fraction": 0.8
+        },
+        {
+          "frame": 1,
+          "time_ps": 1.0,
+          "ligand_rmsd_nm": 0.06815900440206385,
+          "protein_rmsd_nm": 0.07991576085535233,
+          "contact_residues": 16,
+          "crystal_contact_fraction": 0.8
+        },
+        {
+          "frame": 2,
+          "time_ps": 2.0,
+          "ligand_rmsd_nm": 0.10093688990136075,
+          "protein_rmsd_nm": 0.07966924865348027,
+          "contact_residues": 17,
+          "crystal_contact_fraction": 0.85
+        },
+        {
+          "frame": 3,
+          "time_ps": 3.0,
+          "ligand_rmsd_nm": 0.09637916886792425,
+          "protein_rmsd_nm": 0.09299496176191634,
+          "contact_residues": 18,
+          "crystal_contact_fraction": 0.85
+        },
+        {
+          "frame": 4,
+          "time_ps": 4.0,
+          "ligand_rmsd_nm": 0.10322508183668601,
+          "protein_rmsd_nm": 0.095041017659925,
+          "contact_residues": 16,
+          "crystal_contact_fraction": 0.8
+        }
+      ],
+      "reported_reference_state": "D:\\TT paper\\1111Systematic Prioritization of Non-coding\\results\\drug_design\\rbx_f27_md\\rep1_production_start.pdb",
+      "reproducibility_flag": "Production-start coordinates persisted."
+    },
+    {
+      "molecule_id": "RBX-F27",
+      "frames_read": 5,
+      "atoms_per_frame": 55252,
+      "dcd_bytes": 3315796,
+      "state_rows": 5,
+      "all_state_energies_finite": true,
+      "temperature_range_k": [
+        302.4880369355584,
+        316.5806316883665
+      ],
+      "contact_count_max_abs_difference_vs_reporter": 0,
+      "contact_fraction_max_abs_difference_vs_reporter": 0.0,
+      "ligand_rmsd_max_abs_difference_vs_reporter_nm": 2.646105844064661e-06,
+      "protein_rmsd_max_abs_difference_vs_reporter_nm": 3.195601066846576e-06,
+      "independent_production_reference_metrics": [
+        {
+          "frame": 0,
+          "time_ps": 0.0,
+          "ligand_rmsd_nm": 0.06776616237941549,
+          "protein_rmsd_nm": 0.0693703914934361,
+          "contact_residues": 11,
+          "crystal_contact_fraction": 0.5
+        },
+        {
+          "frame": 1,
+          "time_ps": 1.0,
+          "ligand_rmsd_nm": 0.10225564610584406,
+          "protein_rmsd_nm": 0.08353902595126977,
+          "contact_residues": 16,
+          "crystal_contact_fraction": 0.75
+        },
+        {
+          "frame": 2,
+          "time_ps": 2.0,
+          "ligand_rmsd_nm": 0.141787287710792,
+          "protein_rmsd_nm": 0.08517119560106684,
+          "contact_residues": 15,
+          "crystal_contact_fraction": 0.7
+        },
+        {
+          "frame": 3,
+          "time_ps": 3.0,
+          "ligand_rmsd_nm": 0.1297236936676344,
+          "protein_rmsd_nm": 0.08491863537906857,
+          "contact_residues": 16,
+          "crystal_contact_fraction": 0.7
+        },
+        {
+          "frame": 4,
+          "time_ps": 4.0,
+          "ligand_rmsd_nm": 0.14185675932722094,
+          "protein_rmsd_nm": 0.08520741038609082,
+          "contact_residues": 14,
+          "crystal_contact_fraction": 0.65
+        }
+      ],
+      "reported_reference_state": "D:\\TT paper\\1111Systematic Prioritization of Non-coding\\results\\drug_design\\rbx_f27_md\\rep2_production_start.pdb",
+      "reproducibility_flag": "Production-start coordinates persisted."
+    }
+  ],
+  "replicate_summary": [
+    {
+      "replicate": 1,
+      "mean_ligand_rmsd_nm": 0.0891848,
+      "final_ligand_rmsd_nm": 0.103217,
+      "mean_protein_rmsd_nm": 0.0818682,
+      "mean_crystal_contact_fraction": 0.8200000000000001
+    },
+    {
+      "replicate": 2,
+      "mean_ligand_rmsd_nm": 0.1166776,
+      "final_ligand_rmsd_nm": 0.141858,
+      "mean_protein_rmsd_nm": 0.08163959999999999,
+      "mean_crystal_contact_fraction": 0.6599999999999999
+    }
+  ],
+  "across_replicate": {
+    "mean_ligand_rmsd_nm": {
+      "mean": 0.1029312,
+      "min": 0.0891848,
+      "max": 0.1166776
+    },
+    "final_ligand_rmsd_nm": {
+      "mean": 0.12253750000000001,
+      "min": 0.103217,
+      "max": 0.141858
+    },
+    "mean_protein_rmsd_nm": {
+      "mean": 0.08175389999999999,
+      "min": 0.08163959999999999,
+      "max": 0.0818682
+    },
+    "mean_crystal_contact_fraction": {
+      "mean": 0.74,
+      "min": 0.6599999999999999,
+      "max": 0.8200000000000001
+    }
+  },
+  "all_checks_pass": true
+}
