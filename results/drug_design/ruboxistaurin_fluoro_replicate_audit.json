@@ -1,0 +1,26 @@
+{
+  "jobs": 6,
+  "successful": 6,
+  "worker_processes": 6,
+  "cpu_per_process": 7,
+  "maximum_concurrent_cpu": 42,
+  "identical_protocol": true,
+  "summary": [
+    {
+      "molecule_id": "RBX-F27",
+      "count": 3,
+      "mean": -8.503333333333332,
+      "std": 0.0793557391329275,
+      "min": -8.578,
+      "max": -8.42
+    },
+    {
+      "molecule_id": "ruboxistaurin",
+      "count": 3,
+      "mean": -8.013333333333334,
+      "std": 0.6796744318667084,
+      "min": -8.468,
+      "max": -7.232
+    }
+  ]
+}

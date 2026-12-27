@@ -1,0 +1,7 @@
+molecule_id,seed,affinity_kcal_mol,contact_residues,crystal_contact_overlap,crystal_contact_fraction
+ruboxistaurin,20262101,-8.468,18,18,0.9
+ruboxistaurin,20262102,-7.232,15,14,0.7
+ruboxistaurin,20262103,-8.34,18,18,0.9
+RBX-F27,20262101,-8.578,18,18,0.9
+RBX-F27,20262102,-8.42,16,16,0.8
+RBX-F27,20262103,-8.512,18,18,0.9

@@ -1,0 +1,7 @@
+molecule_id,seed,returncode,affinity_kcal_mol,pose_path
+ruboxistaurin,20262101,0,-8.468,D:\TT paper\1111Systematic Prioritization of Non-coding\work\drug_design\designed_fluoro\replicates\ruboxistaurin_seed20262101.pdbqt
+ruboxistaurin,20262102,0,-7.232,D:\TT paper\1111Systematic Prioritization of Non-coding\work\drug_design\designed_fluoro\replicates\ruboxistaurin_seed20262102.pdbqt
+ruboxistaurin,20262103,0,-8.34,D:\TT paper\1111Systematic Prioritization of Non-coding\work\drug_design\designed_fluoro\replicates\ruboxistaurin_seed20262103.pdbqt
+RBX-F27,20262101,0,-8.578,D:\TT paper\1111Systematic Prioritization of Non-coding\work\drug_design\designed_fluoro\replicates\RBX-F27_seed20262101.pdbqt
+RBX-F27,20262102,0,-8.42,D:\TT paper\1111Systematic Prioritization of Non-coding\work\drug_design\designed_fluoro\replicates\RBX-F27_seed20262102.pdbqt
+RBX-F27,20262103,0,-8.512,D:\TT paper\1111Systematic Prioritization of Non-coding\work\drug_design\designed_fluoro\replicates\RBX-F27_seed20262103.pdbqt

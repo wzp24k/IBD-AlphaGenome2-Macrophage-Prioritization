@@ -1,0 +1,10 @@
+{
+  "starting_ruboxistaurin": "CN(C)C[C@@H]1CCn2cc(c3ccccc32)C2=C(C(=O)NC2=O)c2cn(c3ccccc23)CCO1",
+  "single_fluoro_aromatic_positions_tested": 8,
+  "docking_success": 8,
+  "parallel_docking_processes": 8,
+  "cpu_per_docking_process": 5,
+  "maximum_concurrent_cpu": 40,
+  "receptor": "wild-type D427 PRKCB prepared with Meeko",
+  "all_checks_pass": true
+}

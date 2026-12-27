@@ -1,0 +1,13 @@
+{
+  "lead": "RBX-F27",
+  "smiles": "CN(C)C[C@@H]1CCn2cc(c3ccccc32)C2=C(C(=O)NC2=O)c2cn(c3c(F)cccc23)CCO1",
+  "exact_match_in_screened_library": false,
+  "replicate_runs": 6,
+  "f27_mean_affinity": -8.503333333333332,
+  "f27_mean_crystal_contact_fraction": 0.8666666666666667,
+  "f27_pairwise_direct_heavy_atom_rmsd_angstrom": [
+    0.11124806989586636,
+    0.02107719278166697,
+    0.1196527870316628
+  ]
+}
