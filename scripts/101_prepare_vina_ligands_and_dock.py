@@ -32,7 +32,7 @@ PUBCHEM_DIR = WORK_DIR / "pubchem_3d"
 ANALOG_LIBRARY = DRUG_DIR / "ruboxistaurin_chembl_analog_library.csv"
 ANALOG_PRIORITIES = DRUG_DIR / "ruboxistaurin_chembl_analog_priorities.csv"
 MAX_WORKERS = 12
-GRID_SIZE = 26.0
+GRID_SIZE = 16.0
 EXHAUSTIVENESS = 4
 
 

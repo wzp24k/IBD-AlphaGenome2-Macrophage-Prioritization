@@ -4,8 +4,8 @@
   "analogs_with_prkcb_activity": 24,
   "low_admet_proxy_risk": 18,
   "measured_tier_A": 2,
-  "measured_tier_B": 16,
-  "measured_tier_C": 6,
+  "measured_tier_B": 10,
+  "measured_tier_C": 12,
   "virtual_or_unmeasured": 15,
   "ruboxistaurin_rank_among_measured": 1,
   "all_checks_pass": true

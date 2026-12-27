@@ -6,6 +6,6 @@
   "docking_scored": 39,
   "workers": 12,
   "exhaustiveness": 4,
-  "grid_size_angstrom": 26.0,
+  "grid_size_angstrom": 16.0,
   "all_checks_pass": true
 }

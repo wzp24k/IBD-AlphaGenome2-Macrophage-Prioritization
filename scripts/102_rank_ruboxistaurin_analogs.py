@@ -15,6 +15,7 @@ from common import ROOT
 DRUG_DIR = ROOT / "results" / "drug_design"
 PRIORITIES = DRUG_DIR / "ruboxistaurin_chembl_analog_priorities.csv"
 DOCKING = DRUG_DIR / "ruboxistaurin_analog_vina_docking.csv"
+CONTACTS = DRUG_DIR / "ruboxistaurin_analog_pose_contacts.csv"
 OUTPUT = DRUG_DIR / "ruboxistaurin_analog_integrated_ranking.csv"
 AUDIT = DRUG_DIR / "ruboxistaurin_analog_integrated_audit.json"
 
@@ -26,6 +27,7 @@ def clip01(values: pd.Series) -> pd.Series:
 def main() -> None:
     priorities = pd.read_csv(PRIORITIES)
     docking = pd.read_csv(DOCKING)
+    contacts = pd.read_csv(CONTACTS)
     table = priorities.merge(
         docking[
             [
@@ -33,6 +35,18 @@ def main() -> None:
                 "vina_affinity_kcal_mol",
                 "vina_returncode",
                 "vina_pose_path",
+            ]
+        ],
+        on="active_chembl_id",
+        how="left",
+    )
+    table = table.merge(
+        contacts[
+            [
+                "active_chembl_id",
+                "crystal_contact_overlap_fraction",
+                "variable_hotspots_contacted",
+                "variable_hotspot_residues",
             ]
         ],
         on="active_chembl_id",
@@ -51,6 +65,8 @@ def main() -> None:
         "prkcb_max_pchembl",
         "minimum_matched_selectivity_fold",
         "vina_affinity_kcal_mol",
+        "crystal_contact_overlap_fraction",
+        "variable_hotspots_contacted",
     ]
     for column in numeric_columns:
         table[column] = pd.to_numeric(table[column], errors="coerce")
@@ -99,6 +115,10 @@ def main() -> None:
     table["docking_score_norm"] = clip01(
         (-table["vina_affinity_kcal_mol"] - 6) / 4
     )
+    table["docking_geometry_score"] = (
+        0.70 * table["docking_score_norm"]
+        + 0.30 * table["crystal_contact_overlap_fraction"]
+    )
     table["activity_score_norm"] = clip01(
         (table["prkcb_max_pchembl"] - 6) / 2.5
     )
@@ -108,7 +128,7 @@ def main() -> None:
     table["integrated_measured_score"] = (
         0.40 * table["activity_score_norm"]
         + 0.30 * table["selectivity_score_norm"]
-        + 0.20 * table["docking_score_norm"]
+        + 0.20 * table["docking_geometry_score"]
         + 0.10 * table["admet_proxy_score"]
     )
     measured = table["prkcb_max_pchembl"].notna()
@@ -126,7 +146,7 @@ def main() -> None:
         default="D_virtual_or_unmeasured",
     )
     table["docking_only_score"] = (
-        0.55 * table["docking_score_norm"]
+        0.55 * table["docking_geometry_score"]
         + 0.30 * table["admet_proxy_score"]
         + 0.15 * table["similarity"] / 100
     )

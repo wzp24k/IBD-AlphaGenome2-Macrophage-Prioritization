@@ -144,6 +144,12 @@ def main() -> None:
 - PubChem 3D structures available: 39.
 - Vina rigid-conformer docking completed successfully: 39/39.
 
+The docking box was reduced from 26 to 16 Angstrom around the
+ruboxistaurin-bound `9S9T` pocket after contact auditing showed alternate-site
+poses in the larger box. Ruboxistaurin retained 15/20 crystal-contacts;
+`CHEMBL311543` retained 10/20, `CHEMBL91959` retained 13/20,
+`CHEMBL292495` retained 19/20 and `CHEMBL316239` retained 19/20.
+
 ## Measured candidates
 
 The highest integrated scores require real PRKCB activity.
