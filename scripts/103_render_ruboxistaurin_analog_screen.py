@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+# Superseded by scripts/111_render_meeko_prkcb_screen.py. The manual PDBQT
+# preparation and engineered N427 receptor used here were removed after audit.
+
 import json
 import sys
 from pathlib import Path

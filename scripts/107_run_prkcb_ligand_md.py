@@ -33,6 +33,7 @@ from openmm.app import (
     Simulation,
     StateDataReporter,
 )
+from meeko import PDBQTMolecule, RDKitMolCreate
 from pdbfixer import PDBFixer
 from rdkit import Chem
 
@@ -43,7 +44,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DRUG_DIR = ROOT / "results" / "drug_design"
 WORK_DIR = ROOT / "work" / "drug_design"
 MD_WORK = WORK_DIR / "md"
-MD_RESULTS = DRUG_DIR / "md"
+MD_RESULTS = DRUG_DIR / "md_meeko"
 PDB_PATH = WORK_DIR / "9S9T.pdb"
 PREPARED_PROTEIN = WORK_DIR / "PRKCB_9S9T_wildtype_prepared.pdb"
 PREPARED_FRAGMENTED = (
@@ -54,6 +55,7 @@ SOLVENT_PROTEIN = (
 )
 PUBCHEM = DRUG_DIR / "ruboxistaurin_analog_pubchem_3d.csv"
 FLEX_DOCKING = DRUG_DIR / "ruboxistaurin_analog_flexible_docking.csv"
+MEKEO_DOCKING = DRUG_DIR / "ruboxistaurin_analog_vina_meeko_docking.csv"
 CRYSTAL_CONTACTS = DRUG_DIR / "prkcb_ruboxistaurin_contact_residues.csv"
 
 LIGANDS = {"CHEMBL91829", "CHEMBL311543"}
@@ -249,7 +251,6 @@ def pose_coordinates(path: Path) -> np.ndarray:
 
 def load_ligand(molecule_id: str) -> tuple[Molecule, np.ndarray, Path]:
     pubchem = pd.read_csv(PUBCHEM)
-    pose_table = pd.read_csv(FLEX_DOCKING)
     sdf_path = Path(
         str(
             pubchem.loc[
@@ -258,22 +259,42 @@ def load_ligand(molecule_id: str) -> tuple[Molecule, np.ndarray, Path]:
             ].iloc[0]
         )
     )
-    pose_path = Path(
-        str(
-            pose_table.loc[
-                pose_table["active_chembl_id"].eq(molecule_id),
-                "vina_flexible_pose_path",
-            ].iloc[0]
+    corrected_poses = sorted(
+        (WORK_DIR / "vina_corrected" / "poses").glob(
+            f"{molecule_id}_meeko.pdbqt"
         )
     )
-    rdmol = Chem.MolFromMolFile(
-        str(sdf_path),
-        removeHs=False,
-        sanitize=True,
-    )
+    if corrected_poses:
+        pose_path = corrected_poses[0]
+        pdbqt_molecule = PDBQTMolecule.from_file(
+            str(pose_path),
+            poses_to_read=0,
+        )
+        restored = RDKitMolCreate.from_pdbqt_mol(pdbqt_molecule)
+        if len(restored) != 1:
+            raise RuntimeError(
+                f"Expected one Meeko-restored molecule for {molecule_id}"
+            )
+        rdmol = restored[0]
+        coords = rdmol.GetConformer().GetPositions()
+    else:
+        pose_table = pd.read_csv(FLEX_DOCKING)
+        pose_path = Path(
+            str(
+                pose_table.loc[
+                    pose_table["active_chembl_id"].eq(molecule_id),
+                    "vina_flexible_pose_path",
+                ].iloc[0]
+            )
+        )
+        rdmol = Chem.MolFromMolFile(
+            str(sdf_path),
+            removeHs=False,
+            sanitize=True,
+        )
+        coords = pose_coordinates(pose_path)
     ligand = Molecule.from_rdkit(rdmol, allow_undefined_stereo=True)
     ligand.assign_partial_charges("gasteiger")
-    coords = pose_coordinates(pose_path)
     if len(coords) != ligand.n_atoms:
         raise RuntimeError(
             f"Ligand atom mismatch: {molecule_id} {len(coords)} != {ligand.n_atoms}"
@@ -677,9 +698,20 @@ def run_ligand(molecule_id: str) -> dict:
         for index, residue in enumerate(standard_residues)
         if int(residue.id) in crystal_contact_ids
     }
-    production_positions = simulation.context.getState(
-        getPositions=True
-    ).getPositions(asNumpy=True).value_in_unit(unit.nanometer)
+    production_state = simulation.context.getState(getPositions=True)
+    production_reference_pdb = (
+        MD_RESULTS / f"{molecule_id}_production_start.pdb"
+    )
+    with production_reference_pdb.open("w", encoding="utf-8") as handle:
+        PDBFile.writeFile(
+            openmm_topology,
+            production_state.getPositions(),
+            handle,
+            keepIds=False,
+        )
+    production_positions = production_state.getPositions(
+        asNumpy=True
+    ).value_in_unit(unit.nanometer)
     metrics_reporter = StructuralMetricsReporter(
         openmm_topology,
         production_positions,
@@ -732,6 +764,7 @@ def run_ligand(molecule_id: str) -> dict:
             "amber14-all (ff14SB) + tip3pfb"
         ),
         "forcefield_ligand": "openff-2.1.0",
+        "rmsd_reference_state": str(production_reference_pdb),
         "minimized_potential_energy_kj_mol": float(
             minimum_energy.value_in_unit(unit.kilojoule_per_mole)
         ),

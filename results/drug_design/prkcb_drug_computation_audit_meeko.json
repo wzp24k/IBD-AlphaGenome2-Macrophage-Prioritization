@@ -1,0 +1,130 @@
+{
+  "trajectories": [
+    {
+      "molecule_id": "CHEMBL91829",
+      "frames_read": 5,
+      "atoms_per_frame": 55249,
+      "dcd_bytes": 3315616,
+      "state_rows": 5,
+      "all_state_energies_finite": true,
+      "temperature_range_k": [
+        301.9912192865142,
+        317.42044255198374
+      ],
+      "contact_count_max_abs_difference_vs_reporter": 0,
+      "contact_fraction_max_abs_difference_vs_reporter": 0.0,
+      "ligand_rmsd_max_abs_difference_vs_reporter_nm": 1.2170673897846096e-05,
+      "protein_rmsd_max_abs_difference_vs_reporter_nm": 3.114643687060492e-06,
+      "independent_production_reference_metrics": [
+        {
+          "frame": 0,
+          "time_ps": 0.0,
+          "ligand_rmsd_nm": 0.07024654157848485,
+          "protein_rmsd_nm": 0.06954008536094067,
+          "contact_residues": 15,
+          "crystal_contact_fraction": 0.7
+        },
+        {
+          "frame": 1,
+          "time_ps": 1.0,
+          "ligand_rmsd_nm": 0.08783682932610215,
+          "protein_rmsd_nm": 0.07902698309463933,
+          "contact_residues": 16,
+          "crystal_contact_fraction": 0.75
+        },
+        {
+          "frame": 2,
+          "time_ps": 2.0,
+          "ligand_rmsd_nm": 0.07491293965156304,
+          "protein_rmsd_nm": 0.08753719826471318,
+          "contact_residues": 17,
+          "crystal_contact_fraction": 0.8
+        },
+        {
+          "frame": 3,
+          "time_ps": 3.0,
+          "ligand_rmsd_nm": 0.08063051734397188,
+          "protein_rmsd_nm": 0.08965421043090387,
+          "contact_residues": 15,
+          "crystal_contact_fraction": 0.7
+        },
+        {
+          "frame": 4,
+          "time_ps": 4.0,
+          "ligand_rmsd_nm": 0.07766268501587618,
+          "protein_rmsd_nm": 0.09448088535631294,
+          "contact_residues": 15,
+          "crystal_contact_fraction": 0.7
+        }
+      ],
+      "reported_reference_state": "D:\\TT paper\\1111Systematic Prioritization of Non-coding\\results\\drug_design\\md_meeko\\CHEMBL91829_production_start.pdb",
+      "reproducibility_flag": "Production-start coordinates persisted."
+    },
+    {
+      "molecule_id": "CHEMBL311543",
+      "frames_read": 5,
+      "atoms_per_frame": 55237,
+      "dcd_bytes": 3314896,
+      "state_rows": 5,
+      "all_state_energies_finite": true,
+      "temperature_range_k": [
+        302.0242367104844,
+        314.91761448689397
+      ],
+      "contact_count_max_abs_difference_vs_reporter": 0,
+      "contact_fraction_max_abs_difference_vs_reporter": 0.0,
+      "ligand_rmsd_max_abs_difference_vs_reporter_nm": 8.04171151998212e-06,
+      "protein_rmsd_max_abs_difference_vs_reporter_nm": 4.25286493149768e-06,
+      "independent_production_reference_metrics": [
+        {
+          "frame": 0,
+          "time_ps": 0.0,
+          "ligand_rmsd_nm": 0.1027928677710571,
+          "protein_rmsd_nm": 0.06723188115722106,
+          "contact_residues": 15,
+          "crystal_contact_fraction": 0.7
+        },
+        {
+          "frame": 1,
+          "time_ps": 1.0,
+          "ligand_rmsd_nm": 0.10783913595191659,
+          "protein_rmsd_nm": 0.08117664046628478,
+          "contact_residues": 14,
+          "crystal_contact_fraction": 0.65
+        },
+        {
+          "frame": 2,
+          "time_ps": 2.0,
+          "ligand_rmsd_nm": 0.10712195828848002,
+          "protein_rmsd_nm": 0.0902121005403788,
+          "contact_residues": 13,
+          "crystal_contact_fraction": 0.6
+        },
+        {
+          "frame": 3,
+          "time_ps": 3.0,
+          "ligand_rmsd_nm": 0.07125005353436388,
+          "protein_rmsd_nm": 0.10312735254217238,
+          "contact_residues": 14,
+          "crystal_contact_fraction": 0.65
+        },
+        {
+          "frame": 4,
+          "time_ps": 4.0,
+          "ligand_rmsd_nm": 0.0759295848796259,
+          "protein_rmsd_nm": 0.1062592528649315,
+          "contact_residues": 16,
+          "crystal_contact_fraction": 0.75
+        }
+      ],
+      "reported_reference_state": "D:\\TT paper\\1111Systematic Prioritization of Non-coding\\results\\drug_design\\md_meeko\\CHEMBL311543_production_start.pdb",
+      "reproducibility_flag": "Production-start coordinates persisted."
+    }
+  ],
+  "selectivity": {
+    "ruboxistaurin_prkcb_max_pchembl_from_raw": 8.33,
+    "ruboxistaurin_minimum_matched_selectivity_fold_from_raw": 47.863009232264,
+    "ruboxistaurin_median_matched_selectivity_fold_from_raw": 64.71952784966479,
+    "cross_document_max_pchembl_is_not_a_selection_metric": true
+  }
+}

@@ -8,51 +8,50 @@
 - Parents with PRKCB activity: 24.
 - PubChem 3D structures available: 39.
 - Vina rigid-conformer docking completed successfully: 39/39.
-- Top 15 candidates were regenerated with flexible torsion trees and redocked
-  successfully with Vina.
+- All 39 parents were parameterized by Meeko 0.9.0 using the Vina preset,
+  merged nonpolar hydrogens, Gasteiger charges and flexible torsion trees,
+  then docked successfully with Vina.
 
 The docking box was reduced from 26 to 16 Angstrom around the
 ruboxistaurin-bound `9S9T` pocket after contact auditing showed alternate-site
-poses in the larger box. After flexible-torsion redocking, ruboxistaurin
-retained 18/20 crystal-contacts; `CHEMBL311543` retained 19/20,
-`CHEMBL91959` retained 18/20,
-`CHEMBL292495` retained 19/20 and `CHEMBL316239` retained 19/20.
+poses in the larger box. The receptor was prepared with Meeko after restoring
+the wild-type D427 residue; this matches the protein used for MD.
+
+The first manual PDBQT conversion retained nonpolar hydrogens and assigned
+atom types outside the Vina preparation preset. It also docked to the
+engineered N427 receptor. Those scores and poses are retained as audit
+history and are superseded. Meeko re-docking completed for 39/39 candidates,
+with nine pose modes each.
 
 ## Measured candidates
 
 The highest integrated scores require real PRKCB activity.
 The top measured analogues were:
 
-- `CHEMBL91829`: PRKCB pChEMBL 8.33, minimum matched selectivity 47.9-fold, Vina -8.05 kcal/mol, A_measured_lead.
-- `CHEMBL311543`: PRKCB pChEMBL 8.30, minimum matched selectivity 33.9-fold, Vina -8.22 kcal/mol, A_measured_lead.
-- `CHEMBL91959`: PRKCB pChEMBL 7.62, minimum matched selectivity 66.1-fold, Vina -9.16 kcal/mol, B_measured_followup.
-- `CHEMBL315357`: PRKCB pChEMBL 7.42, minimum matched selectivity 46.2-fold, Vina -9.20 kcal/mol, B_measured_followup.
-- `CHEMBL292495`: PRKCB pChEMBL 7.55, minimum matched selectivity 15.3-fold, Vina -9.43 kcal/mol, B_measured_followup.
-- `CHEMBL316239`: PRKCB pChEMBL 7.48, minimum matched selectivity 27.5-fold, Vina -8.63 kcal/mol, B_measured_followup.
-- `CHEMBL419866`: PRKCB pChEMBL 7.36, minimum matched selectivity 30.2-fold, Vina -9.03 kcal/mol, B_measured_followup.
-- `CHEMBL340259`: PRKCB pChEMBL 8.22, minimum matched selectivity 10.7-fold, Vina -1.37 kcal/mol, B_measured_followup.
+- `CHEMBL91829`: PRKCB pChEMBL 8.33, minimum matched selectivity 47.9-fold, Meeko/Vina -8.398 kcal/mol, 17/20 crystal contacts, integrated score 0.860, A_measured_lead.
+- `CHEMBL91959`: PRKCB pChEMBL 7.62, minimum matched selectivity 66.1-fold, Meeko/Vina -8.699 kcal/mol, 17/20 contacts, integrated score 0.763, B_measured_followup.
+- `CHEMBL311543`: PRKCB pChEMBL 8.30, minimum matched selectivity 33.9-fold, Meeko/Vina -5.802 kcal/mol, 13/20 contacts, integrated score 0.737, B_measured_followup.
+- `CHEMBL340259`: PRKCB pChEMBL 8.22, minimum matched selectivity 10.7-fold, Meeko/Vina -7.037 kcal/mol, 15/20 contacts, integrated score 0.691, B_measured_followup.
+- `CHEMBL315357`: PRKCB pChEMBL 7.42, minimum matched selectivity 46.2-fold, Meeko/Vina -7.686 kcal/mol, 15/20 contacts, integrated score 0.667, B_measured_followup.
+- `CHEMBL292495`: PRKCB pChEMBL 7.55, minimum matched selectivity 15.3-fold, Meeko/Vina -8.398 kcal/mol, 17/20 contacts, integrated score 0.661, B_measured_followup.
 
-Ruboxistaurin ranks first among measured analogues. The N-demethyl analogue
-`CHEMBL311543` ranks second and retains low ADMET-proxy risk. The piperazine
-analogue `CHEMBL91959` has stronger selectivity but exceeds the 500 Da
-threshold.
+Ruboxistaurin remains first among measured analogues and is the only Tier A
+candidate. `CHEMBL91959` ranks second but exceeds 500 Da. The N-demethyl
+analogue `CHEMBL311543` drops to third because its corrected docking score is
+2.4 kcal/mol weaker than the superseded manual-PDBQT value.
 
 ## Docking-only opportunities
 
 The following molecules lack usable PRKCB activity and must remain virtual:
 
-- `CHEMBL198514`: similarity 57.7%, Vina -10.92 kcal/mol, MW 409.5, logP 4.74, low ADMET-proxy risk.
-- `CHEMBL384535`: similarity 54.3%, Vina -10.21 kcal/mol, MW 489.5, logP 2.44, low ADMET-proxy risk.
-- `CHEMBL131035`: similarity 60.4%, Vina -9.90 kcal/mol, MW 441.5, logP 3.21, low ADMET-proxy risk.
-- `CHEMBL372117`: similarity 57.7%, Vina -10.26 kcal/mol, MW 437.5, logP 5.52, moderate ADMET-proxy risk.
-- `CHEMBL334555`: similarity 50.8%, Vina -9.77 kcal/mol, MW 442.5, logP 2.61, low ADMET-proxy risk.
-- `CHEMBL370983`: similarity 57.7%, Vina -9.88 kcal/mol, MW 423.5, logP 5.13, moderate ADMET-proxy risk.
-- `CHEMBL95925`: similarity 52.9%, Vina -9.07 kcal/mol, MW 452.6, logP 3.82, low ADMET-proxy risk.
-- `CHEMBL381851`: similarity 57.7%, Vina -9.25 kcal/mol, MW 465.6, logP 6.30, moderate ADMET-proxy risk.
+- `CHEMBL360847`: Meeko/Vina -8.404 kcal/mol, 18/20 contacts, MW 468.6, logP 3.51, low ADMET-proxy risk.
+- `CHEMBL384535`: Meeko/Vina -8.394 kcal/mol, 17/20 contacts, MW 489.5, logP 2.44, low ADMET-proxy risk.
+- `CHEMBL198514`: Meeko/Vina -8.406 kcal/mol, 14/20 contacts, MW 409.5, logP 4.74, low ADMET-proxy risk.
+- `CHEMBL131035`: Meeko/Vina -7.982 kcal/mol, 17/20 contacts, MW 441.5, logP 3.21, low ADMET-proxy risk.
+- `CHEMBL95925`: Meeko/Vina -8.418 kcal/mol, 11/20 contacts, MW 452.6, logP 3.82, low ADMET-proxy risk.
+- `CHEMBL26501`: Meeko/Vina -8.356 kcal/mol, 10/20 contacts, MW 452.6, logP 3.82, low ADMET-proxy risk.
 
-The unmeasured molecules with favorable docking scores still require
-independent torsion-tree verification before synthesis. Their scores can be
-affected by the chosen PubChem conformer, atom typing and charge assignment.
+All 15 virtual molecules now have directly comparable corrected scores.
 
 ## Molecular dynamics status
 
@@ -71,11 +70,13 @@ removed.
 
 | Ligand | Mean ligand heavy-atom RMSD (nm) | Final ligand RMSD (nm) | Mean crystal-contact retention | Mean protein C-alpha RMSD (nm) |
 |---|---:|---:|---:|---:|
-| Ruboxistaurin (`CHEMBL91829`) | 0.101 | 0.112 | 66% | 0.078 |
-| N-demethyl analogue (`CHEMBL311543`) | 0.104 | 0.122 | 51% | 0.085 |
+| Ruboxistaurin (`CHEMBL91829`) | 0.078 | 0.078 | 73% | 0.084 |
+| N-demethyl analogue (`CHEMBL311543`) | 0.093 | 0.076 | 67% | 0.090 |
 
 Ruboxistaurin retained a higher mean fraction of the 20 crystallographic
-contact residues than its N-demethyl analogue. This is a favorable
+contact residues than its N-demethyl analogue. Independent MDTraj
+recalculation reproduced contacts exactly and all reporter RMSDs within
+0.000013 nm. This is a favorable
 short-timescale observation, not evidence of thermodynamic stability.
 The 5 ps production time is a computational smoke test and cannot replace
 100 ns to microsecond unbiased trajectories, replicate seeds,
@@ -93,11 +94,10 @@ No compound is advanced solely for a favorable ADMET-proxy class.
 ## Decision
 
 1. Keep ruboxistaurin as the primary repurposing lead.
-2. Advance `CHEMBL311543` as the closest high-activity, low-risk analogue.
-3. Consider `CHEMBL91959` only as a selectivity-improvement scaffold because
+2. Consider `CHEMBL91959` only as a selectivity-improvement scaffold because
    of its higher molecular weight.
-4. Redock the docking-only candidates with flexible torsion trees and
-   multiple conformers before any synthesis decision.
-5. Treat the completed 7 ps trajectories as an infrastructure and pose
+3. Retain `CHEMBL311543` for biochemical comparison because of its high
+   measured activity, but do not prioritize it on docking evidence.
+4. Treat the completed 7 ps trajectories as an infrastructure and pose
    stability check. Select compounds for synthesis only after longer
    independent MD replicates and experimental binding or cellular assays.

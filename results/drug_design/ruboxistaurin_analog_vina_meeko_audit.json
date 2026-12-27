@@ -1,0 +1,12 @@
+{
+  "ligands_prepared_by_meeko": 39,
+  "docking_jobs": 39,
+  "docking_success": 39,
+  "all_poses_have_affinity": true,
+  "worker_processes": 12,
+  "cpu_per_docking_process": 3,
+  "maximum_concurrent_vina_cpu": 36,
+  "receptor_variant": "wild-type D427",
+  "preparation": "Meeko vina preset, merged nonpolar hydrogens",
+  "all_checks_pass": true
+}

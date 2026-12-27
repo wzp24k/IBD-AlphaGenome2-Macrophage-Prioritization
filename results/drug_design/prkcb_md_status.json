@@ -1,6 +1,8 @@
 {
   "status": "completed_short_pilot",
   "trajectories_generated": 2,
+  "canonical_results_directory": "results/drug_design/md_meeko",
+  "input_pose_preparation": "Meeko Vina preset; wild-type D427 receptor",
   "production_ps_per_ligand": 5.0,
   "equilibration": {
     "nvt_ps": 1.0,
@@ -16,7 +18,8 @@
     "OpenFF Interchange": "0.5.2",
     "RDKit": "2026.09.03",
     "PDBFixer": "1.12",
-    "Meeko": "0.9.0"
+    "Meeko": "0.9.0",
+    "MDTraj": "1.11.1.post2"
   },
   "force_fields": {
     "protein_solvent": "Amber14/ff14SB + TIP3P",
@@ -26,7 +29,13 @@
   "execution": {
     "parallel_jobs": 2,
     "openmm_threads_per_job": 22,
-    "wall_seconds_per_job": 406
+    "wall_seconds_per_job": 394
+  },
+  "independent_audit": {
+    "trajectory_frames": 5,
+    "contact_fraction_max_abs_difference": 0.0,
+    "ligand_rmsd_max_abs_difference_nm": 0.0000122,
+    "protein_rmsd_max_abs_difference_nm": 0.0000043
   },
   "quality_scope": "Feasibility and pose-retention pilot; not a long-timescale thermodynamic-stability determination.",
   "limitation": "Gasteiger rather than AM1-BCC charges; one short replicate per ligand; no binding free-energy calculation."

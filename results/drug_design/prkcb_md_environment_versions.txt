@@ -8,6 +8,7 @@ openff-interchange 0.5.2
 RDKit 2026.09.3
 PDBFixer 1.12
 Meeko 0.9.0
+MDTraj 1.11.1.post2
 
 Available OpenMM platforms: Reference, CPU, OpenCL.
 openmmforcefields and AmberTools are not installed in this environment.

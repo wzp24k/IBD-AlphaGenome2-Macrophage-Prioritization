@@ -1,0 +1,9 @@
+{
+  "measured_candidates_reranked": 24,
+  "ruboxistaurin_rank_among_measured": 1,
+  "ruboxistaurin_integrated_score": 0.8597300000000002,
+  "CHEMBL311543_integrated_score": 0.7365000000000003,
+  "tier_a": [
+    "CHEMBL91829"
+  ]
+}
